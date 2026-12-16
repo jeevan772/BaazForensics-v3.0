@@ -28,6 +28,10 @@ jobs:
           npm install --legacy-peer-deps
           npm run build
 
+      - name: Generate Custom App Icons & Splash
+        run: |
+          npx --yes @capacitor/assets generate --android
+
       - name: Sync Capacitor Android
         run: |
           npx cap sync android
