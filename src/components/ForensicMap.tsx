@@ -1,3 +1,4 @@
+import { createCachedTileLayer } from "@/lib/offlineTileCache";
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -23,21 +24,24 @@ export default function ForensicMap({ report }: { report: ForensicReport }) {
     const centerLat = report.dropZone ? report.dropZone.lat : report.launchPoint.lat;
     const centerLng = report.dropZone ? report.dropZone.lng : report.launchPoint.lng;
     const map = L.map(mapContainerRef.current).setView([centerLat, centerLng], 13);
+    const syncCenter = () => { const c = map.getCenter(); (window as unknown as { __baazCenter?: { lat: number; lng: number } }).__baazCenter = { lat: c.lat, lng: c.lng }; };
+    syncCenter();
+    map.on("moveend", syncCenter);
     mapInstanceRef.current = map;
 
     if (mapMode === "hybrid") {
       // 1. ਅਸਲੀ ਸੈਟੇਲਾਈਟ ਤਸਵੀਰ
-      L.tileLayer(
+      createCachedTileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         { attribution: "BaazForensics Satellite GIS" }
       ).addTo(map);
       // 2. ਪਿੰਡਾਂ, ਸ਼ਹਿਰਾਂ, ਸੜਕਾਂ ਅਤੇ ਸਰਹੱਦਾਂ ਦੇ ਨਾਮ (Labels Overlay)
-      L.tileLayer(
+      createCachedTileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
         { opacity: 0.95 }
       ).addTo(map);
     } else {
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      createCachedTileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "OpenStreetMap",
       }).addTo(map);
     }

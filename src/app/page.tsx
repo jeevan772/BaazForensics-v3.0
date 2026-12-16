@@ -1,3 +1,4 @@
+import OfflineMapBar from "@/components/OfflineMapBar";
 "use client";
 
 import { useEffect, useState } from "react";
@@ -165,7 +166,8 @@ export default function BaazForensicsDashboard() {
             {/* Map + Event Timeline */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div className="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl p-4">
-                <ForensicMap report={report} />
+                <OfflineMapBar />
+            <ForensicMap report={report} />
               </div>
 
               {/* Chronological Event Timeline ("ਕਿੱਥੇ ਕੀ ਹੋਇਆ") */}
