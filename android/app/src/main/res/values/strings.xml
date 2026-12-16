@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BaazForensics</string>
+    <string name="title_activity_main">BaazForensics</string>
+    <string name="package_name">com.punjab.baazforensics</string>
+    <string name="custom_url_scheme">com.punjab.baazforensics</string>
+</resources>
