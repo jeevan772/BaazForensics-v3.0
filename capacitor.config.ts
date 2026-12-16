@@ -5,10 +5,6 @@ const config: CapacitorConfig = {
   appName: 'BaazForensics',
   webDir: 'out',
   backgroundColor: '#020617',
-  server: {
-    url: 'https://baazforensics-v30.vercel.app',
-    androidScheme: 'https',
-  },
 };
 
 export default config;
